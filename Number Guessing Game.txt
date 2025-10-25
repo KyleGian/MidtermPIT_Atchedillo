@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int secretNumbers[5];
+    int guess, round, score, attempts, maxAttempts, difficulty;
+    char name[50], section[30];
+    char playAgain;
+
+    srand(time(NULL));
+
+    printf("Enter your full name: ");
+    fgets(name, sizeof(name), stdin);
+
+    printf("Enter your section: ");
+    fgets(section, sizeof(section), stdin);
+
+    do {
+
+        for (int i = 0; i < 5; i++) {
+            secretNumbers[i] = rand() % 100 + 1;
+        }
+
+        printf("\nSelect Difficulty:\n");
+        printf("[1] EASY (15 attempts per round)\n");
+        printf("[2] NORMAL (10 attempts per round)\n");
+        printf("[3] HARD (5 attempts per round)\n");
+        printf("Enter your choice: ");
+        scanf("%d", &difficulty);
+
+        if (difficulty == 1) {
+            maxAttempts = 15;
+            printf("\nDifficulty set to EASY.\n");
+        } else if (difficulty == 2) {
+            maxAttempts = 10;
+            printf("\nDifficulty set to NORMAL.\n");
+        } else {
+            maxAttempts = 5;
+            printf("\nDifficulty set to HARD.\n");
+        }
+
+        score = 0;
+
+        printf("\n=== Number Guessing Game (10 Rounds, %d Attempts Each) ===\n", maxAttempts);
+
+        for (round = 0; round < 5; round++) {
+            printf("\nRound %d of 5\n", round + 1);
+            attempts = 0;
+            int correct = 0;
+
+            while (attempts < maxAttempts) {
+                printf("Guess #%d: ", attempts + 1);
+                scanf("%d", &guess);
+                attempts++;
+
+                if (guess > secretNumbers[round]) {
+                    printf("Too high!\n");
+                } else if (guess < secretNumbers[round]) {
+                    printf("Too low!\n");
+                } else {
+                    printf("Correct! The number was %d.\n", secretNumbers[round]);
+                    score++;
+                    correct = 1;
+                    break;
+                }
+            }
+
+            if (!correct) {
+                printf("Out of attempts! The correct number was %d.\n", secretNumbers[round]);
+            }
+        }
+
+        printf("\n=== Game Over ===\n");
+        printf("Player: %s", name);
+        printf("Section: %s", section);
+        printf("Score: %d out of 5\n", score);
+
+        if (score >= 7) {
+            printf("Result: You Pass!\n");
+        } else {
+            printf("Result: You Fail!\n");
+        }
+
+        printf("\nDo you wish to play again? (Y/N): ");
+        scanf(" %c", &playAgain);
+
+    } while (playAgain == 'Y' || playAgain == 'y');
+
+    printf("\nThank you for playing! Goodbye!\n");
+    return 0;
+}
